@@ -1,0 +1,10 @@
+Question: A jar has 4 beads. Add 3. How many now?
+Solution: 4 + 3 = 7.
+#### 7
+
+Question: There are 9 books. Remove 3. How many remain?
+Solution: 9 - 3 = 6.
+#### 6
+
+Question: {question}
+Solution:

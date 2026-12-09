@@ -1,0 +1,41 @@
+{
+  "model": {
+    "id": "Qwen/Qwen3-1.7B-Base",
+    "revision": "658b6ee46470b73f3e0e04e57fc9fb7031fd7daa",
+    "gradient_checkpointing": true
+  },
+  "data": {
+    "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866",
+    "symbolic_revision": "6805f86b88796aa34272c26854eb2b740846e6e5"
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+  },
+  "rollout": {
+    "prompts_per_round": 4,
+    "samples_per_prompt": 8,
+    "generation_batch": 8,
+    "temperature": 0.9,
+    "max_new_tokens": 256
+  },
+  "optim": {
+    "microbatch": 2,
+    "learning_rate": 0.0001,
+    "max_grad_norm": 1.0,
+    "clip_epsilon": 0.2,
+    "advantage_epsilon": 0.0001
+  },
+  "experiment": {
+    "keep_fraction": 0.2,
+    "lag": 16,
+    "warmup": 24,
+    "checkpoint_every": 4
+  },
+  "evaluation": {
+    "seed": 20261124,
+    "bootstrap_seed": 2718
+  }
+}

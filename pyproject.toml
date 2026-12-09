@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlvr-token-selection"
+version = "1.0.0"
+description = "Single-GPU synchronous GRPO empirical study on historical-checkpoint RLVR token selection"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "transformers==4.53.3",
+    "peft==0.16.0",
+    "accelerate==1.8.1",
+    "datasets==3.6.0",
+    "huggingface-hub==0.33.4",
+    "tqdm==4.67.1",
+    "filelock>=3.13.1",
+]
+
+[project.optional-dependencies]
+analysis = [
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "pillow>=10.0.0",
+    "reportlab>=4.0.0",
+]
+
+[project.scripts]
+rlvr = "rlvr.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["rlvr*"]
